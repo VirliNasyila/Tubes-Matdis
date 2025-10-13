@@ -2,12 +2,9 @@ import networkx as nx
 import matplotlib.pyplot as plt
 from Stasiun import graf_stasiun
 
-# --- Ambil graf dan posisi dari file stasiun.py ---
 G, pos = graf_stasiun()
 
-# =====================================================
-# RUTE SETIAP KERETA (berdasarkan urutan stasiun)
-# =====================================================
+# Rute Setiap Kereta (berdasarkan urutan stasiun)
 rute_argo_wilis = [
     "Bandung", "Cipeundeuy", "Tasikmalaya", "Banjar",
     "Kroya", "Kutoarjo", "Yogyakarta", "Solo Balapan",
@@ -28,13 +25,11 @@ rute_mutiara_selatan = [
     "Mojokerto", "Surabaya Gubeng"
 ]
 
-# =====================================================
-# FUNGSI UNTUK MENAMPILKAN RUTE DALAM WINDOW TERPISAH
-# =====================================================
+# Menampilkan Rute
 def tampilkan_rute(G, pos, rute, warna, judul):
     plt.figure(figsize=(20, 6))
 
-    # --- Gambar semua jalur abu-abu dulu ---
+    # Gambar semua jalur dengan abu-abu terlebih dahulu 
     nx.draw(
         G, pos,
         with_labels=True,
@@ -45,10 +40,10 @@ def tampilkan_rute(G, pos, rute, warna, judul):
         font_weight="bold"
     )
 
-    # --- Buat edges khusus untuk rute ---
+    # Membuat edges khusus untuk rute 
     edges_rute = [(rute[i], rute[i + 1]) for i in range(len(rute) - 1)]
 
-    # --- Warnai rute yang dilalui ---
+    # Warna rute yang dilalui 
     nx.draw_networkx_nodes(G, pos, nodelist=rute, node_color=warna, node_size=1200)
     nx.draw_networkx_edges(G, pos, edgelist=edges_rute, edge_color=warna, width=3)
     nx.draw_networkx_labels(G, pos, font_size=9, font_weight="bold")
@@ -59,9 +54,7 @@ def tampilkan_rute(G, pos, rute, warna, judul):
     plt.show()
 
 
-# =====================================================
 # TAMPILKAN SETIAP KERETA DI WINDOW BERBEDA
-# =====================================================
 if __name__ == "__main__":
     tampilkan_rute(G, pos, rute_argo_wilis, "red", "Rute KA Argo Wilis (Bandung – Surabaya)")
     tampilkan_rute(G, pos, rute_turangga, "blue", "Rute KA Turangga (Bandung – Surabaya)")
