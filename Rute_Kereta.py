@@ -1,134 +1,82 @@
 import networkx as nx
 import matplotlib.pyplot as plt
 
-# --- Membuat graf ---
-G = nx.Graph()
+def graf_stasiun():
+    G = nx.Graph()
 
-# --- Menambahkan edges (Sesuai adjacency list lengkap) ---
-edges = [
-    ("Bandung", "Cipeundeuy"),
-    ("Kiaracondong", "Rancaekek"),
-    ("Rancaekek", "Kiaracondong"), 
-    ("Rancaekek", "Cibatu"),
-    ("Cibatu", "Rancaekek"), 
-    ("Cibatu", "Cipeundeuy"),
-    ("Cipeundeuy", "Bandung"), 
-    ("Cipeundeuy", "Cibatu"), 
-    ("Cipeundeuy", "Tasikmalaya"),
-    ("Tasikmalaya", "Cipeundeuy"), 
-    ("Tasikmalaya", "Ciamis"), 
-    ("Tasikmalaya", "Banjar"),
-    ("Ciamis", "Tasikmalaya"), 
-    ("Ciamis", "Banjar"),
-    ("Banjar", "Tasikmalaya"), 
-    ("Banjar", "Ciamis"), 
-    ("Banjar", "Sidareja"), 
-    ("Banjar", "Kroya"),
-    ("Sidareja", "Banjar"), 
-    ("Sidareja", "Maos"),
-    ("Maos", "Sidareja"), 
-    ("Maos", "Kroya"),
-    ("Kroya", "Banjar"), 
-    ("Kroya", "Maos"), 
-    ("Kroya", "Gombong"), 
-    ("Kroya", "Kutoarjo"),
-    ("Gombong", "Kroya"), 
-    ("Gombong", "Kebumen"),
-    ("Kebumen", "Gombong"), 
-    ("Kebumen", "Kroya"), 
-    ("Kebumen", "Kutoarjo"),
-    ("Kutoarjo", "Kebumen"), 
-    ("Kutoarjo", "Kroya"), 
-    ("Kutoarjo", "Wates"), 
-    ("Kutoarjo", "Yogyakarta"),
-    ("Wates", "Kutoarjo"), 
-    ("Wates", "Lempuyangan"),
-    ("Lempuyangan", "Wates"), 
-    ("Lempuyangan", "Klaten"),
-    ("Yogyakarta", "Kutoarjo"), 
-    ("Yogyakarta", "Solo Balapan"),
-    ("Klaten", "Lempuyangan"), 
-    ("Klaten", "Purwosari"),
-    ("Purwosari", "Klaten"), 
-    ("Purwosari", "Sragen"),
-    ("Solo Balapan", "Yogyakarta"), 
-    ("Solo Balapan", "Madiun"),
-    ("Sragen", "Purwosari"), 
-    ("Sragen", "Walikukun"),
-    ("Walikukun", "Sragen"), 
-    ("Walikukun", "Magetan"),
-    ("Magetan", "Walikukun"), 
-    ("Magetan", "Madiun"),
-    ("Madiun", "Solo Balapan"), 
-    ("Madiun", "Magetan"), 
-    ("Madiun", "Caruban"), 
-    ("Madiun", "Kertosono"), 
-    ("Madiun", "Nganjuk"),
-    ("Caruban", "Madiun"), 
-    ("Caruban", "Nganjuk"),
-    ("Nganjuk", "Caruban"), 
-    ("Nganjuk", "Madiun"), 
-    ("Nganjuk", "Kertosono"), 
-    ("Nganjuk", "Jombang"),
-    ("Kertosono", "Madiun"), 
-    ("Kertosono", "Nganjuk"), 
-    ("Kertosono", "Jombang"),
-    ("Jombang", "Kertosono"), 
-    ("Jombang", "Nganjuk"), 
-    ("Jombang", "Mojokerto"),
-    ("Mojokerto", "Jombang"), 
-    ("Mojokerto", "Surabaya Gubeng"),
-    ("Surabaya Gubeng", "Mojokerto"),
-]
-G.add_edges_from(edges)
+    # --- Menambahkan edges (sesuai adjacency list terbaru dan benar) ---
+    edges = [
+        ("Bandung", "Kiaracondong"),
+        ("Bandung", "Cipeundeuy"),
+        ("Kiaracondong", "Cipeundeuy"),
+        ("Cipeundeuy", "Tasikmalaya"),
+        ("Tasikmalaya", "Ciamis"),
+        ("Tasikmalaya", "Banjar"),
+        ("Ciamis", "Banjar"),
+        ("Banjar", "Sidareja"),
+        ("Banjar", "Kroya"),
+        ("Sidareja", "Maos"),
+        ("Maos", "Kroya"),
+        ("Kroya", "Gombong"),
+        ("Kroya", "Kebumen"),
+        ("Kroya", "Kutoarjo"),
+        ("Gombong", "Kebumen"),
+        ("Kebumen", "Kutoarjo"),
+        ("Kutoarjo", "Yogyakarta"),
+        ("Yogyakarta", "Solo Balapan"),
+        ("Solo Balapan", "Madiun"),
+        ("Madiun", "Nganjuk"),
+        ("Madiun", "Kertosono"),
+        ("Nganjuk", "Kertosono"),
+        ("Kertosono", "Jombang"),
+        ("Jombang", "Mojokerto"),
+        ("Mojokerto", "Surabaya Gubeng")
+    ]
+    G.add_edges_from(edges)
 
-# --- Menentukan posisi manual (diperlebar dan bertingkat agar tidak tabrakan) ---
-pos = {
-    "Bandung": (0, 0),
-    "Kiaracondong": (1.5, 1),
-    "Rancaekek": (3, -0.5),
-    "Cibatu": (4.5, 0.8),
-    "Cipeundeuy": (6, 0),
-    "Tasikmalaya": (7.5, -0.8),
-    "Ciamis": (9, 0),
-    "Banjar": (10.5, -0.8),
-    "Sidareja": (12, 0),
-    "Maos": (13.5, 0.8),
-    "Kroya": (15, 0),
-    "Gombong": (16.5, -0.8),
-    "Kebumen": (18, 0),
-    "Kutoarjo": (19.5, 0.8),
-    "Wates": (21, 0),
-    "Lempuyangan": (22.5, -0.8),
-    "Yogyakarta": (22.5, 1.2),
-    "Klaten": (24, 0),
-    "Purwosari": (25.5, 0.8),
-    "Solo Balapan": (27, -0.8),
-    "Sragen": (27, 0),
-    "Walikukun": (28.5, 0.8),
-    "Magetan": (30, 0),
-    "Madiun": (31.5, -0.8),
-    "Caruban": (33, 0),
-    "Nganjuk": (34.5, 0.8),
-    "Kertosono": (36, 0),
-    "Jombang": (37.5, -0.8),
-    "Mojokerto": (39, 0),
-    "Surabaya Gubeng": (42, 0.8),
-}
+    # --- Posisi stasiun agar membentuk jalur rapi (Bandung di kiri, Surabaya di kanan) ---
+    pos = {
+        "Bandung": (0, 0),
+        "Kiaracondong": (1.5, 0.8),
+        "Cipeundeuy": (3, 0),
+        "Tasikmalaya": (4.5, -0.6),
+        "Ciamis": (6, 0.4),
+        "Banjar": (7.5, -0.6),
+        "Sidareja": (9, 0.3),
+        "Maos": (10.5, 0.8),
+        "Kroya": (12, 0),
+        "Gombong": (13.5, -0.6),
+        "Kebumen": (15, 0.4),
+        "Kutoarjo": (16.5, 0),
+        "Yogyakarta": (18, 0.8),
+        "Solo Balapan": (19.5, 0),
+        "Madiun": (21, -0.6),
+        "Nganjuk": (22.5, 0.4),
+        "Kertosono": (24, 0),
+        "Jombang": (25.5, -0.6),
+        "Mojokerto": (27, 0.4),
+        "Surabaya Gubeng": (28.5, 0)
+    }
 
-# --- Visualisasi graf ---
-plt.figure(figsize=(28, 8))
-nx.draw(
-    G, pos,
-    with_labels=True,
-    node_size=1300,
-    node_color="skyblue",
-    font_size=8.5,
-    font_weight="bold",
-    edge_color="gray",
-    width=1.5
-)
-plt.title("Graf Jaringan Stasiun Kereta Api (Bandung – Surabaya)", fontsize=16, fontweight="bold")
-plt.axis("off")
-plt.tight_layout()
-plt.show()
+    # --- Visualisasi graf ---
+    plt.figure(figsize=(20, 6))
+    nx.draw(
+        G, pos,
+        with_labels=True,
+        node_size=1200,
+        node_color="skyblue",
+        font_size=9,
+        font_weight="bold",
+        edge_color="gray",
+        width=1.5
+    )
+    plt.title("Graf Jaringan Stasiun Kereta Api (Bandung – Surabaya)", fontsize=14, fontweight="bold")
+    plt.axis("off")
+    plt.tight_layout()
+    plt.show()
+
+    return G
+
+
+if __name__ == "__main__":
+    graf_stasiun()
