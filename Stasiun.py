@@ -4,42 +4,43 @@ import matplotlib.pyplot as plt
 def graf_stasiun():
     G = nx.Graph()
 
-    # --- Menambahkan edges (sesuai adjacency list terbaru dan benar) ---
+    # --- Menambahkan edges (dengan jarak dalam km) ---
     edges = [
-        ("Bandung", "Kiaracondong"),
-        ("Bandung", "Cipeundeuy"),
-        ("Kiaracondong", "Cipeundeuy"),
-        ("Cipeundeuy", "Tasikmalaya"),
-        ("Tasikmalaya", "Ciamis"),
-        ("Tasikmalaya", "Banjar"),
-        ("Ciamis", "Banjar"),
-        ("Banjar", "Sidareja"),
-        ("Banjar", "Kroya"),
-        ("Sidareja", "Maos"),
-        ("Maos", "Kroya"),
-        ("Kroya", "Gombong"),
-        ("Kroya", "Kebumen"),
-        ("Kroya", "Kutoarjo"),
-        ("Gombong", "Kebumen"),
-        ("Kebumen", "Kutoarjo"),
-        ("Kutoarjo", "Yogyakarta"),
-        ("Yogyakarta", "Solo Balapan"),
-        ("Solo Balapan", "Madiun"),
-        ("Madiun", "Nganjuk"),
-        ("Madiun", "Kertosono"),
-        ("Nganjuk", "Kertosono"),
-        ("Kertosono", "Jombang"),
-        ("Jombang", "Mojokerto"),
-        ("Mojokerto", "Surabaya Gubeng")
+        ("Bandung", "Kiaracondong", 5),
+        ("Bandung", "Cipeundeuy", 58),
+        ("Kiaracondong", "Cipeundeuy", 54),
+        ("Cipeundeuy", "Tasikmalaya", 29),
+        ("Tasikmalaya", "Ciamis", 15),
+        ("Tasikmalaya", "Banjar", 36),
+        ("Ciamis", "Banjar", 21),
+        ("Banjar", "Sidareja", 32),
+        ("Banjar", "Kroya", 83),
+        ("Sidareja", "Maos", 39),
+        ("Maos", "Kroya", 13),
+        ("Kroya", "Gombong", 28),
+        ("Kroya", "Kebumen", 45),
+        ("Kroya", "Kutoarjo", 73),
+        ("Gombong", "Kebumen", 19),
+        ("Kebumen", "Kutoarjo", 27),
+        ("Kutoarjo", "Yogyakarta", 51),
+        ("Yogyakarta", "Solo Balapan", 57),
+        ("Solo Balapan", "Madiun", 78),
+        ("Madiun", "Nganjuk", 42),
+        ("Madiun", "Kertosono", 64),
+        ("Nganjuk", "Kertosono", 22),
+        ("Kertosono", "Jombang", 15),
+        ("Jombang", "Mojokerto", 24),
+        ("Mojokerto", "Surabaya Gubeng", 42)
     ]
-    G.add_edges_from(edges)
+    for a, b, w in edges:
+        G.add_edge(a, b, weight=w)
 
-    # --- Posisi stasiun agar membentuk jalur rapi (Bandung di kiri, Surabaya di kanan) ---
+    # --- Posisi agar rapi ---
     pos = {
-        "Bandung": (0, 0),
+        "Bandung": (-1, 0),
         "Kiaracondong": (1.5, 0.8),
         "Cipeundeuy": (3, 0),
-        "Tasikmalaya": (4.5, -0.6),
+        "Tasikmalaya": (3.5, -0.6),
         "Ciamis": (6, 0.4),
         "Banjar": (7.5, -0.6),
         "Sidareja": (9, 0.3),
@@ -70,12 +71,19 @@ def graf_stasiun():
         edge_color="gray",
         width=1.5
     )
-    plt.title("Graf Jaringan Stasiun Kereta Api (Bandung – Surabaya)", fontsize=14, fontweight="bold")
+
+    # --- Menampilkan label jarak (dalam km) ---
+    edge_labels = nx.get_edge_attributes(G, 'weight')
+    edge_labels_km = {edge: f"{w} km" for edge, w in edge_labels.items()}
+    nx.draw_networkx_edge_labels(G, pos, edge_labels=edge_labels_km, font_size=8, label_pos=0.5)
+
+    plt.title("Graf Jaringan Stasiun Kereta Api (Bandung – Surabaya) dengan Jarak (km)",
+              fontsize=14, fontweight="bold")
     plt.axis("off")
     plt.tight_layout()
     plt.show()
 
-    return G,pos
+    return G, pos
 
 
 if __name__ == "__main__":
