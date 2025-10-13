@@ -48,7 +48,6 @@ def tampilkan_rute(G, pos, rute, warna, judul):
     nx.draw_networkx_nodes(G, pos, nodelist=rute, node_color=warna, node_size=1200)
     nx.draw_networkx_edges(G, pos, edgelist=edges_rute, edge_color=warna, width=3)
     nx.draw_networkx_labels(G, pos, font_size=9, font_weight="bold")
-
     edge_labels = nx.get_edge_attributes(G, 'weight')
     edge_labels_km = {edge: f"{w} km" for edge, w in edge_labels.items()}
     nx.draw_networkx_edge_labels(G, pos, edge_labels=edge_labels_km, font_size=8, label_pos=0.5)
