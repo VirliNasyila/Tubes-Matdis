@@ -42,11 +42,17 @@ def tampilkan_rute(G, pos, rute, warna, judul):
 
     # Membuat edges khusus untuk rute 
     edges_rute = [(rute[i], rute[i + 1]) for i in range(len(rute) - 1)]
+    
 
     # Warna rute yang dilalui 
     nx.draw_networkx_nodes(G, pos, nodelist=rute, node_color=warna, node_size=1200)
     nx.draw_networkx_edges(G, pos, edgelist=edges_rute, edge_color=warna, width=3)
     nx.draw_networkx_labels(G, pos, font_size=9, font_weight="bold")
+
+    edge_labels = nx.get_edge_attributes(G, 'weight')
+    edge_labels_km = {edge: f"{w} km" for edge, w in edge_labels.items()}
+    nx.draw_networkx_edge_labels(G, pos, edge_labels=edge_labels_km, font_size=8, label_pos=0.5)
+
 
     plt.title(judul, fontsize=13, fontweight="bold")
     plt.axis("off")
