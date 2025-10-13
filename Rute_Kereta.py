@@ -86,7 +86,7 @@ G.add_edges_from(edges)
 pos = {
     "Bandung": (0, 0),
     "Kiaracondong": (1.5, 1),
-    "Rancaekek": (3, 0),
+    "Rancaekek": (3, -0.5),
     "Cibatu": (4.5, 0.8),
     "Cipeundeuy": (6, 0),
     "Tasikmalaya": (7.5, -0.8),
