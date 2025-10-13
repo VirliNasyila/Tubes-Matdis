@@ -55,7 +55,7 @@ def tampilkan_rute(G, pos, rute, warna, judul):
 
     plt.title(judul, fontsize=13, fontweight="bold")
     plt.axis("off")
-    plt.tight_layout()
+    
 
     plt.legend(
         [judul],                 

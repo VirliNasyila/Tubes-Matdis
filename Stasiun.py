@@ -80,7 +80,7 @@ def graf_stasiun():
     plt.title("Graf Jaringan Stasiun Kereta Api (Bandung – Surabaya) dengan Jarak (km)",
               fontsize=14, fontweight="bold")
     plt.axis("off")
-    plt.tight_layout()
+    
     plt.show()
 
     return G, pos
