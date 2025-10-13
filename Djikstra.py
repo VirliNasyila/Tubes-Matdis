@@ -1,5 +1,5 @@
 import networkx as nx
-from Rute_Kereta import graf_stasiun
+from Stasiun import graf_stasiun
 
 def cari_rute_terpendek(stasiun_awal, stasiun_tujuan):
     G = graf_stasiun()

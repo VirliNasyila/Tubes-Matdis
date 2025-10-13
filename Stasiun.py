@@ -75,7 +75,7 @@ def graf_stasiun():
     plt.tight_layout()
     plt.show()
 
-    return G
+    return G,pos
 
 
 if __name__ == "__main__":
