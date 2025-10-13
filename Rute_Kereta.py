@@ -51,10 +51,20 @@ def tampilkan_rute(G, pos, rute, warna, judul):
     plt.title(judul, fontsize=13, fontweight="bold")
     plt.axis("off")
     plt.tight_layout()
+
+    plt.legend(
+        [judul],                 
+        loc="upper right",       # posisi tulisan 
+        fontsize=10,
+        frameon=True,
+        handlelength=0,          
+        handletextpad=0,         
+        markerscale=0            
+)
     plt.show()
 
 
-# TAMPILKAN SETIAP KERETA DI WINDOW BERBEDA
+# Menampilkan rute setiap kereta
 if __name__ == "__main__":
     tampilkan_rute(G, pos, rute_argo_wilis, "red", "Rute KA Argo Wilis (Bandung – Surabaya)")
     tampilkan_rute(G, pos, rute_turangga, "blue", "Rute KA Turangga (Bandung – Surabaya)")
