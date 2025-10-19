@@ -27,6 +27,9 @@ def cari_rute_terpendek(stasiun_awal, stasiun_tujuan, weight_attr='weight'):
         nx.draw_networkx_edges(G, pos, edgelist=path_edges, edge_color='red', width=2)
         nx.draw_networkx_edge_labels(G, pos, edge_labels=edge_labels)
         plt.title("Jalur Terpendek dari Stasiun Bandung ke Stasiun Surabaya Gubeng")
+        plt.text(1.0, 1.0, f"Shortest Path: {stasiun_awal} → {stasiun_tujuan}",
+            horizontalalignment='right', verticalalignment='top',
+            transform=plt.gca().transAxes, fontsize=12, fontweight='bold')
         plt.show()
 
     except nx.NetworkXNoPath:
