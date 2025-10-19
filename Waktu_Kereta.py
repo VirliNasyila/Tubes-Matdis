@@ -8,83 +8,66 @@ def visualisasi_waktu_kereta():
 
     # Data waktu tempuh tiap KA 
     edges_argo_wilis = [
-        ("Bandung", "Cipeundeuy", 58),
-        ("Cipeundeuy", "Tasikmalaya", 29),
-        ("Tasikmalaya", "Banjar", 36),
-        ("Banjar", "Kroya", 83),
-        ("Kroya", "Kutoarjo", 73),
-        ("Kutoarjo", "Yogyakarta", 51),
-        ("Yogyakarta", "Solo Balapan", 57),
-        ("Solo Balapan", "Madiun", 78),
-        ("Madiun", "Kertosono", 64),
-        ("Kertosono", "Jombang", 15),
-        ("Jombang", "Mojokerto", 24),
-        ("Mojokerto", "Surabaya Gubeng", 42)
+        ("Bandung", "Cipeundeuy", 108),
+        ("Cipeundeuy", "Tasikmalaya", 42),
+        ("Tasikmalaya", "Banjar", 44),
+        ("Banjar", "Kroya", 65),
+        ("Kroya", "Kutoarjo", 55),
+        ("Kutoarjo", "Yogyakarta", 49),
+        ("Yogyakarta", "Solo Balapan", 46),
+        ("Solo Balapan", "Madiun", 70),
+        ("Madiun", "Kertosono", 54),
+        ("Kertosono", "Jombang", 18),
+        ("Jombang", "Mojokerto", 22),
+        ("Mojokerto", "Surabaya Gubeng", 36)
     ]
 
     edges_turangga = [
-        ("Bandung", "Cipeundeuy", 58),
-        ("Cipeundeuy", "Tasikmalaya", 29),
-        ("Tasikmalaya", "Ciamis", 15),
-        ("Ciamis", "Banjar", 21),
-        ("Banjar", "Kroya", 83),
-        ("Kroya", "Kebumen", 45),
-        ("Kebumen", "Kutoarjo", 27),
-        ("Kutoarjo", "Yogyakarta", 51),
-        ("Yogyakarta", "Solo Balapan", 57),
-        ("Solo Balapan", "Madiun", 78),
-        ("Madiun", "Nganjuk", 42),
-        ("Nganjuk", "Kertosono", 22),
+        ("Bandung", "Cipeundeuy", 107),
+        ("Cipeundeuy", "Tasikmalaya", 43),
+        ("Tasikmalaya", "Ciamis", 22),
+        ("Ciamis", "Banjar", 24),
+        ("Banjar", "Kroya", 63),
+        ("Kroya", "Kebumen", 34),
+        ("Kebumen", "Kutoarjo", 26),
+        ("Kutoarjo", "Yogyakarta", 48),
+        ("Yogyakarta", "Solo Balapan", 44),
+        ("Solo Balapan", "Madiun", 68),
+        ("Madiun", "Nganjuk", 34),
+        ("Nganjuk", "Kertosono", 19),
         ("Kertosono", "Jombang", 15),
-        ("Jombang", "Mojokerto", 24),
-        ("Mojokerto", "Surabaya Gubeng", 42)
+        ("Jombang", "Mojokerto", 20),
+        ("Mojokerto", "Surabaya Gubeng", 33)
     ]
 
     edges_mutiara_selatan = [
-        ("Bandung", "Kiaracondong", 5),
-        ("Kiaracondong", "Cipeundeuy", 54),
-        ("Cipeundeuy", "Tasikmalaya", 29),
-        ("Tasikmalaya", "Ciamis", 15),
-        ("Ciamis", "Banjar", 21),
-        ("Banjar", "Sidareja", 32),
-        ("Sidareja", "Maos", 39),
-        ("Maos", "Kroya", 13),
-        ("Kroya", "Gombong", 28),
-        ("Gombong", "Kebumen", 19),
-        ("Kebumen", "Kutoarjo", 27),
-        ("Kutoarjo", "Yogyakarta", 51),
-        ("Yogyakarta", "Solo Balapan", 57),
-        ("Solo Balapan", "Madiun", 78),
-        ("Madiun", "Nganjuk", 42),
-        ("Nganjuk", "Kertosono", 22),
-        ("Kertosono", "Jombang", 15),
-        ("Jombang", "Mojokerto", 24),
-        ("Mojokerto", "Surabaya Gubeng", 42)
+        ("Bandung", "Kiaracondong", 11),
+        ("Kiaracondong", "Cipeundeuy", 104),
+        ("Cipeundeuy", "Tasikmalaya", 45),
+        ("Tasikmalaya", "Ciamis", 23),
+        ("Ciamis", "Banjar", 27),
+        ("Banjar", "Sidareja", 26),
+        ("Sidareja", "Maos", 34),
+        ("Maos", "Kroya", 15),
+        ("Kroya", "Gombong", 24),
+        ("Gombong", "Kebumen", 18),
+        ("Kebumen", "Kutoarjo", 23),
+        ("Kutoarjo", "Yogyakarta", 50),
+        ("Yogyakarta", "Solo Balapan", 44),
+        ("Solo Balapan", "Madiun", 70),
+        ("Madiun", "Nganjuk", 36),
+        ("Nganjuk", "Kertosono", 20),
+        ("Kertosono", "Jombang", 16),
+        ("Jombang", "Mojokerto", 23),
+        ("Mojokerto", "Surabaya Gubeng", 33)
     ]
 
-    # Kecepatan rata-rata (km/jam)
-    kecepatan = {
-        "Argo Wilis": 60,
-        "Turangga": 59,
-        "Mutiara Selatan": 63
-    }
-
-    # Hitung total waktu tiap KA berdasarkan kecepatan 
-    def hitung_total_waktu(edges, speed):
-        return sum((jarak / speed) * 60 for _, _, jarak in edges)  
-
+    # Hitung total waktu tempuh tiap KA
     total_waktu = {
-        "Argo Wilis": hitung_total_waktu(edges_argo_wilis, kecepatan["Argo Wilis"]),
-        "Turangga": hitung_total_waktu(edges_turangga, kecepatan["Turangga"]),
-        "Mutiara Selatan": hitung_total_waktu(edges_mutiara_selatan, kecepatan["Mutiara Selatan"])
+        "Argo Wilis": sum(w for _, _, w in edges_argo_wilis),
+        "Turangga": sum(w for _, _, w in edges_turangga),
+        "Mutiara Selatan": sum(w for _, _, w in edges_mutiara_selatan)
     }
-
-    # KA tercepat 
-    ka_tercepat = min(total_waktu, key=total_waktu.get)
-    print("=== Total Waktu Tempuh Masing-masing KA ===")
-    for ka, w in total_waktu.items():
-        print(f"{ka:<17} : {w:.1f} menit")
-    print(f"\nWaktu Tempuh Tercepat: {ka_tercepat} ({total_waktu[ka_tercepat]:.1f} menit)\n")
 
     # Fungsi bantu gambar rute 
     def gambar_rute(edges, warna, nama_ka, total):
@@ -96,7 +79,7 @@ def visualisasi_waktu_kereta():
         nx.draw_networkx_nodes(G, pos,
                                nodelist=list({n for edge in edges_rute for n in edge}),
                                node_color=warna, node_size=1200, ax=ax)
-        edge_labels = {(a, b): f"{w} km" for a, b, w in edges}
+        edge_labels = {(a, b): f"{w} mnt" for a, b, w in edges}
         nx.draw_networkx_edge_labels(G, pos, edge_labels=edge_labels, font_size=8, ax=ax)
         ax.set_title(f"Waktu Tempuh KA {nama_ka} (Total: {total:.1f} menit)", fontsize=13, fontweight="bold")
         ax.axis("off")
