@@ -10,16 +10,16 @@ def visualisasi_waktu_kereta():
     edges_argo_wilis = [
         ("Bandung", "Cipeundeuy", 108),
         ("Cipeundeuy", "Tasikmalaya", 42),
-        ("Tasikmalaya", "Banjar", 44),
-        ("Banjar", "Kroya", 65),
-        ("Kroya", "Kutoarjo", 55),
-        ("Kutoarjo", "Yogyakarta", 49),
-        ("Yogyakarta", "Solo Balapan", 46),
-        ("Solo Balapan", "Madiun", 70),
-        ("Madiun", "Kertosono", 54),
-        ("Kertosono", "Jombang", 18),
-        ("Jombang", "Mojokerto", 22),
-        ("Mojokerto", "Surabaya Gubeng", 36)
+        ("Tasikmalaya", "Banjar", 43),
+        ("Banjar", "Kroya", 62),
+        ("Kroya", "Kutoarjo", 52),
+        ("Kutoarjo", "Yogyakarta", 46),
+        ("Yogyakarta", "Solo Balapan", 43),
+        ("Solo Balapan", "Madiun", 67),
+        ("Madiun", "Kertosono", 49),
+        ("Kertosono", "Jombang", 17),
+        ("Jombang", "Mojokerto", 20),
+        ("Mojokerto", "Surabaya Gubeng", 34)
     ]
 
     edges_turangga = [
