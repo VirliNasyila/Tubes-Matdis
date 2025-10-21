@@ -73,13 +73,30 @@ def visualisasi_waktu_kereta(G, pos, ax=None):
 
     # Gambar graf semua rute
     nx.draw(G, pos, with_labels=True, node_color="lightgray",
-            node_size=1200, edge_color="gray", font_size=8, ax=ax)
+            node_size=450, edge_color="gray", font_size=7, ax=ax)
 
     nx.draw_networkx_edges(G, pos, edgelist=[(a, b) for a, b, _ in edges_argo_wilis],
-                           edge_color="red", width=3, ax=ax, label=f"Argo Wilis ({total_argo} mnt)")
+                           edge_color="red", width=2, ax=ax, label=f"Argo Wilis ({total_argo} mnt)")
     nx.draw_networkx_edges(G, pos, edgelist=[(a, b) for a, b, _ in edges_turangga],
-                           edge_color="blue", width=3, ax=ax, label=f"Turangga ({total_turangga} mnt)")
+                           edge_color="blue", width=2, ax=ax, label=f"Turangga ({total_turangga} mnt)")
     nx.draw_networkx_edges(G, pos, edgelist=[(a, b) for a, b, _ in edges_mutiara_selatan],
-                           edge_color="green", width=3, ax=ax, label=f"Mutiara Selatan ({total_mutiara} mnt)")
+                           edge_color="green", width=2, ax=ax, label=f"Mutiara Selatan ({total_mutiara} mnt)")
+    edge_labels = {}
+    for (a, b, w) in edges_argo_wilis + edges_turangga + edges_mutiara_selatan:
+        edge_labels[(a, b)] = f"{w} mnt"
 
-    ax.legend(loc="upper left", fontsize=9)
+    # Sedikit geser posisi label agar tidak menimpa garis
+    offset = 0.04
+    pos_labels = {k: (v[0], v[1] + offset) for k, v in pos.items()}
+
+    nx.draw_networkx_edge_labels(
+        G, pos_labels,
+        edge_labels=edge_labels,
+        font_size=7,
+        font_color="black",
+        rotate=False,
+        bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.8),
+        ax=ax
+    )
+
+    ax.legend(loc="upper left", bbox_to_anchor=(-0.13, 1), fontsize=9)

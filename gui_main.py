@@ -44,7 +44,7 @@ class MainWindow(QMainWindow):
         bottom_layout = QHBoxLayout()
         self.btn_graph = self.create_button("GRAPH", self.show_graph)
         self.btn_dijkstra = self.create_button("SHORTEST PATH (DIJKSTRA)", self.shortest_path)
-        self.btn_analysis = self.create_button("ANALISIS", self.analysis)
+        self.btn_analysis = self.create_button("WAKTU TEMPUH", self.analysis)
         for b in [self.btn_graph, self.btn_dijkstra, self.btn_analysis]:
             bottom_layout.addWidget(b)
 
@@ -88,7 +88,31 @@ class MainWindow(QMainWindow):
         G, pos = graf_stasiun()
         self.canvas.ax.clear()
         import networkx as nx
-        nx.draw(G, pos, with_labels=True, node_color="lightblue", node_size=1200, ax=self.canvas.ax)
+        nx.draw(
+            G, pos,
+            with_labels=True,
+            node_color="lightblue",
+            node_size=450,
+            edge_color="gray",
+            font_size=7,
+            ax=self.canvas.ax
+        )
+        # # --- Menampilkan label jarak (dalam km) ---
+        edge_labels = nx.get_edge_attributes(G, 'weight')
+        edge_labels_km = {edge: f"{w} km" for edge, w in edge_labels.items()}
+        # geser posisi label sedikit ke atas biar tidak menumpuk dengan garis
+        offset = 0.04
+        pos_labels = {k: (v[0], v[1] + offset) for k, v in pos.items()}
+
+        nx.draw_networkx_edge_labels(
+            G, pos_labels,
+            edge_labels=edge_labels_km,
+            font_size=6,
+            font_color="black",
+            rotate=False,
+            bbox=dict(boxstyle="round,pad=0.1", fc="white", ec="none", alpha=0.8),
+            ax=self.canvas.ax
+        )
         self.canvas.ax.set_title("Graf Rute Bandung–Surabaya", fontsize=14, fontweight="bold")
         self.canvas.draw()
         self.label_result.setText("Graf jaringan stasiun ditampilkan.")

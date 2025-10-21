@@ -64,7 +64,7 @@ def graf_stasiun():
     nx.draw(
         G, pos,
         with_labels=True,
-        node_size=1200,
+        node_size=450,
         node_color="skyblue",
         font_size=9,
         font_weight="bold",

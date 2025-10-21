@@ -46,7 +46,24 @@ def tampilkan_rute(G, pos, nama_kereta, ax=None):
         return
 
     nx.draw(G, pos, with_labels=True, node_color="lightblue",
-            node_size=1200, edge_color="gray", font_size=9, ax=ax)
+            node_size=450, edge_color="gray", font_size=7, ax=ax)
     nx.draw_networkx_edges(G, pos, edgelist=edges,
-                           edge_color=color, width=3, ax=ax)
-    ax.legend([nama_kereta], loc="upper left")
+                           edge_color=color, width=2, ax=ax)
+
+    edge_labels = nx.get_edge_attributes(G, "weight")
+    edge_labels_km = {edge: f"{w} km" for edge, w in edge_labels.items()}
+
+    # Geser label sedikit agar tidak menumpuk di garis
+    offset = 0.04  # nilai bisa disesuaikan
+    pos_label = {k: (v[0], v[1] + offset) for k, v in pos.items()}
+
+    nx.draw_networkx_edge_labels(
+        G, pos_label, edge_labels=edge_labels_km,
+        font_size=6,
+        font_color="black",
+        rotate=False,
+        bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.8),
+        ax=ax
+    )
+    
+    ax.legend([nama_kereta], loc="upper left", bbox_to_anchor=(-0.13, 1), fontsize=9)
