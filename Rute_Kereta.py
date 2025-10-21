@@ -1,4 +1,6 @@
 import networkx as nx
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from Stasiun import graf_stasiun
 
@@ -26,51 +28,25 @@ rute_mutiara_selatan = [
 ]
 
 # Menampilkan Rute
-def tampilkan_rute(G, pos, rute, warna, judul):
-    plt.figure(figsize=(20, 6))
+def tampilkan_rute(G, pos, nama_kereta, ax=None):
+    """Menampilkan rute kereta tertentu ke dalam area grafik GUI"""
+    if ax is None:
+        return
 
-    # Gambar semua jalur dengan abu-abu terlebih dahulu 
-    nx.draw(
-        G, pos,
-        with_labels=True,
-        node_size=1000,
-        node_color="lightgray",
-        edge_color="lightgray",
-        font_size=9,
-        font_weight="bold"
-    )
+    if nama_kereta == "Argo Wilis":
+        edges = list(zip(rute_argo_wilis, rute_argo_wilis[1:]))
+        color = "red"
+    elif nama_kereta == "Turangga":
+        edges = list(zip(rute_turangga, rute_turangga[1:]))
+        color = "blue"
+    elif nama_kereta == "Mutiara Selatan":
+        edges = list(zip(rute_mutiara_selatan, rute_mutiara_selatan[1:]))
+        color = "green"
+    else:
+        return
 
-    # Membuat edges khusus untuk rute 
-    edges_rute = [(rute[i], rute[i + 1]) for i in range(len(rute) - 1)]
-    
-
-    # Warna rute yang dilalui 
-    nx.draw_networkx_nodes(G, pos, nodelist=rute, node_color=warna, node_size=1200)
-    nx.draw_networkx_edges(G, pos, edgelist=edges_rute, edge_color=warna, width=3)
-    nx.draw_networkx_labels(G, pos, font_size=9, font_weight="bold")
-    edge_labels = nx.get_edge_attributes(G, 'weight')
-    edge_labels_km = {edge: f"{w} km" for edge, w in edge_labels.items()}
-    nx.draw_networkx_edge_labels(G, pos, edge_labels=edge_labels_km, font_size=8, label_pos=0.5)
-
-
-    plt.title(judul, fontsize=13, fontweight="bold")
-    plt.axis("off")
-    
-
-    plt.legend(
-        [judul],                 
-        loc="upper right",       # posisi tulisan 
-        fontsize=10,
-        frameon=True,
-        handlelength=0,          
-        handletextpad=0,         
-        markerscale=0            
-)
-    plt.show()
-
-
-# Menampilkan rute setiap kereta
-if __name__ == "__main__":
-    tampilkan_rute(G, pos, rute_argo_wilis, "red", "Rute KA Argo Wilis (Bandung – Surabaya)")
-    tampilkan_rute(G, pos, rute_turangga, "blue", "Rute KA Turangga (Bandung – Surabaya)")
-    tampilkan_rute(G, pos, rute_mutiara_selatan, "green", "Rute KA Mutiara Selatan (Bandung – Surabaya)")
+    nx.draw(G, pos, with_labels=True, node_color="lightblue",
+            node_size=1200, edge_color="gray", font_size=9, ax=ax)
+    nx.draw_networkx_edges(G, pos, edgelist=edges,
+                           edge_color=color, width=3, ax=ax)
+    ax.legend([nama_kereta], loc="upper left")
