@@ -23,7 +23,7 @@ def visualisasi_waktu_kereta():
         ("Madiun", "Kertosono", 49),
         ("Kertosono", "Jombang", 17),
         ("Jombang", "Mojokerto", 20),
-        ("Mojokerto", "Surabaya Gubeng", 34)
+        ("Mojokerto", "Surabaya Gubeng", 31)
     ]
 
     edges_turangga = [
