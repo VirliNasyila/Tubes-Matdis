@@ -77,14 +77,4 @@ def graf_stasiun():
     edge_labels_km = {edge: f"{w} km" for edge, w in edge_labels.items()}
     nx.draw_networkx_edge_labels(G, pos, edge_labels=edge_labels_km, font_size=8, label_pos=0.5)
 
-    plt.title("Graf Jaringan Stasiun Kereta Api (Bandung – Surabaya) dengan Jarak (km)",
-              fontsize=14, fontweight="bold")
-    plt.axis("off")
-    
-    plt.show()
-
     return G, pos
-
-
-if __name__ == "__main__":
-    graf_stasiun()
