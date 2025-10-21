@@ -59,22 +59,16 @@ def graf_stasiun():
         "Surabaya Gubeng": (28.5, 0)
     }
 
-    # --- Visualisasi graf ---
-    plt.figure(figsize=(20, 6))
-    nx.draw(
-        G, pos,
-        with_labels=True,
-        node_size=450,
-        node_color="skyblue",
-        font_size=9,
-        font_weight="bold",
-        edge_color="gray",
-        width=1.5
-    )
+    return G, pos
 
-    # --- Menampilkan label jarak (dalam km) ---
+if __name__ == "__main__":
+    G, pos = graf_stasiun()
+    plt.figure(figsize=(16, 5))
+    nx.draw(G, pos, with_labels=True, node_color="skyblue", node_size=1200,
+            font_size=9, font_weight="bold", edge_color="gray", width=1.5)
+
     edge_labels = nx.get_edge_attributes(G, 'weight')
     edge_labels_km = {edge: f"{w} km" for edge, w in edge_labels.items()}
-    nx.draw_networkx_edge_labels(G, pos, edge_labels=edge_labels_km, font_size=8, label_pos=0.5)
-
-    return G, pos
+    nx.draw_networkx_edge_labels(G, pos, edge_labels=edge_labels_km, font_size=8)
+    plt.title("Graf Jaringan Stasiun Bandung–Surabaya", fontsize=12)
+    plt.show()

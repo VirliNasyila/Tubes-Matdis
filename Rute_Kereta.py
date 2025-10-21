@@ -1,6 +1,11 @@
 import networkx as nx
 import matplotlib
-matplotlib.use("Agg")
+
+if __name__ == "__main__":
+    matplotlib.use("TkAgg")
+else:
+    matplotlib.use("Agg")
+    
 import matplotlib.pyplot as plt
 from Stasiun import graf_stasiun
 
@@ -67,3 +72,27 @@ def tampilkan_rute(G, pos, nama_kereta, ax=None):
     )
     
     ax.legend([nama_kereta], loc="upper left", bbox_to_anchor=(-0.13, 1), fontsize=9)
+
+if __name__ == "__main__":
+    import matplotlib.pyplot as plt
+
+    print("Pilih nama kereta yang ingin ditampilkan:")
+    print("1. Argo Wilis\n2. Turangga\n3. Mutiara Selatan")
+    pilihan = input("Masukkan pilihan (1/2/3): ")
+
+    if pilihan == "1":
+        nama_kereta = "Argo Wilis"
+    elif pilihan == "2":
+        nama_kereta = "Turangga"
+    elif pilihan == "3":
+        nama_kereta = "Mutiara Selatan"
+    else:
+        print("Pilihan tidak valid.")
+        exit()
+
+    G, pos = graf_stasiun()
+    fig, ax = plt.subplots(figsize=(10, 4))
+    tampilkan_rute(G, pos, nama_kereta, ax=ax)
+    ax.set_title(f"Rute KA {nama_kereta} (Mode CLI)")
+    plt.tight_layout()
+    plt.show()
