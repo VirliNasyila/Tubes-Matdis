@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 from Stasiun import graf_stasiun
 
-def visualisasi_waktu_kereta():
+def visualisasi_waktu_kereta(G, pos, ax=None):
     """Menampilkan perbandingan rute dan waktu tempuh tiga KA"""
     if ax is None:
         return
