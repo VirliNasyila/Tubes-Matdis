@@ -1,5 +1,8 @@
-from PySide6.QtWidgets import QMainWindow, QPushButton, QLabel, QVBoxLayout, QWidget, QHBoxLayout
-from PySide6.QtGui import QPixmap
+from PySide6.QtWidgets import (
+    QMainWindow, QPushButton, QLabel, QVBoxLayout,
+    QWidget, QHBoxLayout, QMenu, QWidgetAction
+)
+from PySide6.QtGui import QPixmap, QAction
 from PySide6.QtCore import Qt
 from graph_canvas import GraphCanvas
 from Djikstra import dijkstra_shortest_path
@@ -68,11 +71,19 @@ class MainWindow(QMainWindow):
 
     def create_button(self, text, action):
         btn = QPushButton(text)
-        btn.setStyleSheet(
-            "QPushButton {background-color: #003D91; color: white; font-size: 13px; font-weight: bold; "
-            "border-radius: 15px; padding: 12px 24px;}"
-            "QPushButton:hover {background-color: #0052CC;}"
-        )
+        btn.setStyleSheet("""
+            QPushButton {
+                background-color: #003D91;
+                color: white;
+                font-size: 18px;
+                font-weight: bold;
+                border-radius: 30px;
+                padding: 16px 32px;
+            }
+            QPushButton:hover {
+                background-color: #0052CC;
+            }
+        """)
         btn.clicked.connect(action)
         return btn
 
@@ -126,9 +137,83 @@ class MainWindow(QMainWindow):
         self.label_result.setText("Rute tercepat (Dijkstra) telah ditampilkan.")
 
     def analysis(self):
+        """Tombol WAKTU TEMPUH sekarang menampilkan atau menyembunyikan menu dropdown."""
+        self.toggle_waktu_menu()
+
+    def show_waktu_kereta_popup(self, pilihan):
+        """Tampilkan visualisasi waktu untuk pilihan kereta (dipanggil dari menu popup)."""
+        from Stasiun import graf_stasiun
+        from Waktu_Kereta import visualisasi_waktu_kereta
+
         G, pos = graf_stasiun()
         self.canvas.ax.clear()
-        visualisasi_waktu_kereta(G, pos, self.canvas.ax)
-        self.canvas.ax.set_title("Perbandingan Waktu Tempuh KA", fontsize=14, fontweight="bold")
+        visualisasi_waktu_kereta(G, pos, ax=self.canvas.ax, pilihan=pilihan)
         self.canvas.draw()
-        self.label_result.setText("Perbandingan efisiensi waktu ketiga KA telah ditampilkan.")
+
+        self.label_result.setText(f"Visualisasi waktu tempuh KA {pilihan} ditampilkan.")
+
+    def toggle_waktu_menu(self):
+        """Tampilkan atau sembunyikan dropdown waktu tempuh di bawah tombol."""
+        if hasattr(self, "menu_waktu") and self.menu_waktu.isVisible():
+            self.menu_waktu.hide()
+            return
+
+        # Buat menu baru setiap kali tombol diklik (biar selalu update)
+        self.menu_waktu = QMenu(self)
+
+        # Styling menu (bentuk & warna seperti contoh)
+        self.menu_waktu.setStyleSheet("""
+            QMenu {
+                background-color: #92ABD6;  /* biru muda seperti contoh */
+                border-radius: 15px;
+                padding: 10px;
+            }
+            QMenu::item {
+                background-color: transparent;
+                color: black;
+                font-size: 14px;
+                font-weight: bold;
+                padding: 8px 20px;
+                border-bottom: 2px solid black;
+            }
+            QMenu::item:selected {
+                background-color: #5C7FB3;  /* warna biru lebih tua saat hover */
+                color: white;
+                border-radius: 8px;
+            }
+        """)
+
+        # Tambahkan opsi menu
+        for nama in ["Argo Wilis", "Turangga", "Mutiara Selatan"]:
+            action = QAction(nama, self)
+            action.triggered.connect(lambda checked, n=nama: self.show_waktu_kereta_popup(n))
+            self.menu_waktu.addAction(action)
+
+        for nama in ["Argo Wilis", "Turangga", "Mutiara Selatan"]:
+            action = QAction(nama, self)
+            action.triggered.connect(lambda checked=False, n=nama: self.show_waktu_kereta_popup(n))
+            self.menu_waktu.addAction(action)
+
+        # Atur ukuran dan posisi menu supaya terlihat keluar dari tombol
+        btn_pos = self.btn_analysis.mapToGlobal(self.btn_analysis.rect().bottomLeft())
+        self.menu_waktu.setFixedWidth(self.btn_analysis.width())
+        self.menu_waktu.popup(btn_pos)
+
+    def show_waktu_kereta_popup(self, pilihan):
+        """Tampilkan visualisasi waktu untuk kereta yang dipilih dari menu."""
+        G, pos = graf_stasiun()
+        self.canvas.ax.clear()
+
+        if pilihan == "Tampilkan Semua":
+            for nama in ["Argo Wilis", "Turangga", "Mutiara Selatan"]:
+                visualisasi_waktu_kereta(G, pos, ax=self.canvas.ax, pilihan=nama)
+        else:
+            visualisasi_waktu_kereta(G, pos, ax=self.canvas.ax, pilihan=pilihan)
+
+        self.canvas.draw()
+        self.label_result.setText(f"Visualisasi waktu tempuh KA {pilihan} ditampilkan.")
+
+        # Tutup menu setelah klik
+        if hasattr(self, "menu_waktu"):
+            self.menu_waktu.hide()
+
