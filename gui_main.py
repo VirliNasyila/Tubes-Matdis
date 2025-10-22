@@ -77,8 +77,9 @@ class MainWindow(QMainWindow):
                 color: white;
                 font-size: 18px;
                 font-weight: bold;
-                border-radius: 30px;
-                padding: 16px 32px;
+                border-radius: 13px;
+                padding: 14px 28px;
+                
             }
             QPushButton:hover {
                 background-color: #0052CC;
@@ -187,11 +188,6 @@ class MainWindow(QMainWindow):
         for nama in ["Argo Wilis", "Turangga", "Mutiara Selatan"]:
             action = QAction(nama, self)
             action.triggered.connect(lambda checked, n=nama: self.show_waktu_kereta_popup(n))
-            self.menu_waktu.addAction(action)
-
-        for nama in ["Argo Wilis", "Turangga", "Mutiara Selatan"]:
-            action = QAction(nama, self)
-            action.triggered.connect(lambda checked=False, n=nama: self.show_waktu_kereta_popup(n))
             self.menu_waktu.addAction(action)
 
         # Atur ukuran dan posisi menu supaya terlihat keluar dari tombol
